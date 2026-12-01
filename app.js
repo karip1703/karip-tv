@@ -68,7 +68,7 @@
     // macOS: bu sürümde Mac dosyası varsa kart etkinleşir
     var mac = assets['mac-arm64'] || assets['mac-x64']
     if (mac) {
-      document.querySelectorAll('[data-mac-pill]').forEach(function (p) { p.textContent = 'Yayında'; p.className = 'pill ok' })
+      document.querySelectorAll('[data-mac-pill]').forEach(function (p) { p.textContent = 'Beta · Yayında'; p.className = 'pill beta' })
       document.querySelectorAll('[data-mac-version]').forEach(function (s) { s.textContent = 'sürüm ' + version })
       ;['mac-arm64', 'mac-x64'].forEach(function (k) {
         if (assets[k]) document.querySelectorAll('[data-dl="' + k + '"]').forEach(function (l) { l.removeAttribute('aria-disabled') })
@@ -79,7 +79,7 @@
       document.querySelectorAll('[data-hero]').forEach(function (b) {
         b.href = '#mac'
         var l = b.querySelector('[data-hero-label]')
-        if (l) l.textContent = 'macOS için indir'
+        if (l) l.textContent = 'macOS için indir (beta)'
         var m = b.querySelector('[data-dl-meta]')
         if (m) m.textContent = 'Sürüm ' + version + ' · Apple Silicon ve Intel'
         b.removeAttribute('data-dl')
@@ -110,7 +110,7 @@
         .forEach(function (l) {
           var t = l.replace(/^\s*[-*]\s+/, '')
           var li = el('li')
-          var m = /^(Yeni( bölüm)?|Düzeltme):\s*/.exec(t)
+          var m = /^(Yeni( bölüm)?( \(beta\))?|Düzeltme):\s*/.exec(t)
           if (m) {
             li.appendChild(el('b', m[1] === 'Düzeltme' ? 'fix' : 'new', m[1]))
             t = t.slice(m[0].length)
