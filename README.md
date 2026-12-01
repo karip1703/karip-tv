@@ -1,14 +1,11 @@
-# KaripTV · Televizyona bağlan
+# KaripTV
 
-Televizyondaki KaripTV uygulamasının gösterdiği QR kod bu sayfayı açar. Buradan:
+KaripTV'nin herkese açık sayfaları (GitHub Pages): **https://karip1703.github.io/karip-tv/**
 
-- televizyonda giriş yapılır ya da hesap oluşturulur,
-- televizyona playlist bilgisi gönderilir.
+| Adres | Ne |
+|---|---|
+| [`/`](https://karip1703.github.io/karip-tv/) | Tanıtım ve indirme sayfası. İndirme bağlantıları ve yenilikler [iptv-player-surumler](https://github.com/karip1703/iptv-player-surumler/releases) sürümlerinden kendiliğinden gelir. |
+| [`/baglan/`](https://karip1703.github.io/karip-tv/baglan/) | Televizyona bağlan: TV'deki QR kodun açtığı sayfa (telefonla giriş, playlist gönderme). Kamerası olmayan telefonlarda bu adrese girip TV'deki 8 haneli kodu yazın. |
+| [`/yonetim/`](https://karip1703.github.io/karip-tv/yonetim/) | Yönetim paneli. Yalnızca yönetici hesapları girebilir; her işlemde yöneticilik sunucuda denetlenir. |
 
-Kamerası olmayan telefonlarda bu adrese girip televizyonda görünen 8 haneli kodu yazın.
-
-## Yönetim paneli
-
-[`/yonetim/`](https://karip1703.github.io/karip-tv/yonetim/) KaripTV yönetim panelidir. Yalnızca yönetici hesapları girebilir; her işlemde yöneticilik sunucuda denetlenir.
-
-Bu repo yalnızca derlenmiş sayfaları içerir. Kaynak kodu özel KaripTV reposundadır (`tv/pair`).
+Bu repo yalnızca derlenmiş sayfaları içerir. Kaynak kodu özel KaripTV reposundadır (`site/`, `tv/pair/`, `admin/`).

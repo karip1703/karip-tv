@@ -2,14 +2,211 @@
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex" />
-    <meta name="referrer" content="no-referrer" />
-    <title>KaripTV · Televizyona bağlan</title>
-    <script type="module" crossorigin src="./assets/index-D2P3Kihq.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-6MV31HoQ.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KaripTV · IPTV listeleriniz için sade ve hızlı oynatıcı</title>
+    <meta name="description" content="KaripTV: canlı TV, filmler ve diziler tek yerde. Kaldığınız yerden devam, mini pencere, çoklu izleme, hesaba bağlı playlist'ler. Windows için ücretsiz deneyin." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KaripTV · IPTV oynatıcı" />
+    <meta property="og:description" content="Canlı TV, filmler ve diziler tek yerde. Windows için indirin, 7 gün ücretsiz deneyin." />
+    <meta property="og:image" content="https://karip1703.github.io/karip-tv/img/og.jpg" />
+    <meta property="og:url" content="https://karip1703.github.io/karip-tv/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="./"><img src="img/logo.png" alt="" width="32" height="32" /><span>Karip<b>TV</b></span></a>
+        <nav class="links">
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#yenilikler">Yenilikler</a>
+          <a href="#sss">SSS</a>
+        </nav>
+        <a class="btn btn-sm" href="#indir">İndir</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-text">
+            <p class="eyebrow"><span class="dot"></span><span data-latest-label>Yeni sürüm yayında</span></p>
+            <h1>IPTV listeleriniz için <span class="grad">sade ve hızlı</span> oynatıcı</h1>
+            <p class="lead">
+              Canlı TV, filmler ve diziler tek yerde, afişleriyle. Kaldığınız yerden devam edin, oyun oynarken köşede izleyin,
+              dört kanalı aynı anda açın.
+            </p>
+            <div class="cta">
+              <a class="btn btn-lg" data-dl="setup" href="https://github.com/karip1703/iptv-player-surumler/releases/latest">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" /></svg>
+                <span>Windows için indir<small data-dl-meta="setup">Windows 10 / 11 · 64 bit</small></span>
+              </a>
+              <a class="btn btn-ghost" href="#indir">Diğer seçenekler</a>
+            </div>
+            <p class="fine">7 gün ücretsiz deneme · Güncellemeler otomatik · Kendi IPTV aboneliğinizle çalışır</p>
+          </div>
+          <figure class="shot hero-shot">
+            <div class="chrome"><i></i><i></i><i></i></div>
+            <img src="img/movies.webp" alt="KaripTV Filmler ekranı: türler solda, afişler sağda" width="1440" height="900" />
+          </figure>
+        </div>
+      </section>
+
+      <section id="indir" class="section">
+        <div class="wrap">
+          <h2>İndir</h2>
+          <p class="sub">Herkese açık güncel sürümler. Hepsi aynı hesapla çalışır.</p>
+          <div class="platforms">
+            <article class="card platform">
+              <div class="p-head">
+                <svg class="p-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" /></svg>
+                <div>
+                  <h3>Windows</h3>
+                  <p class="muted">Windows 10 / 11 · 64 bit · <span data-version>güncel sürüm</span></p>
+                </div>
+                <span class="pill ok">Yayında</span>
+              </div>
+              <div class="dl-list">
+                <a class="dl" data-dl="setup" href="https://github.com/karip1703/iptv-player-surumler/releases/latest">
+                  <span><b>Kurulum dosyası</b><small>Önerilen. Masaüstü kısayolu oluşturur, kendiliğinden güncellenir.</small></span>
+                  <span class="size" data-dl-size="setup">.exe</span>
+                </a>
+                <a class="dl" data-dl="portable" href="https://github.com/karip1703/iptv-player-surumler/releases/latest">
+                  <span><b>Taşınabilir (zip)</b><small>Kurulum gerektirmez. Klasöre çıkarıp KaripTV.exe'yi çalıştırın.</small></span>
+                  <span class="size" data-dl-size="portable">.zip</span>
+                </a>
+              </div>
+              <details class="note">
+                <summary>"Windows bilgisayarınızı korudu" uyarısı çıkarsa</summary>
+                <p>
+                  KaripTV yeni bir uygulama olduğu için Windows ilk açılışta bu uyarıyı gösterebilir. <b>Ek bilgi</b>'ye, ardından
+                  <b>Yine de çalıştır</b>'a tıklayın. Dosyaları yalnızca bu sayfadan ya da uygulamanın kendi güncellemesinden indirin.
+                </p>
+              </details>
+            </article>
+
+            <article class="card platform soon">
+              <div class="p-head">
+                <svg class="p-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v1H7v-1h3v-2H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v9h16V7z" /></svg>
+                <div>
+                  <h3>Android TV</h3>
+                  <p class="muted">Televizyon ve TV kutuları · Kumandayla</p>
+                </div>
+                <span class="pill">Çok yakında</span>
+              </div>
+              <img class="soon-shot" src="img/tv-movies.webp" alt="KaripTV Android TV: Filmler ekranı" width="1440" height="810" loading="lazy" />
+              <p class="muted">
+                Aynı hesap, aynı playlist'ler. Telefonla QR okutarak giriş, kumandayla çoklu ekran. Yayınlandığında bu sayfadan
+                indirebileceksiniz.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="ozellikler" class="section alt">
+        <div class="wrap">
+          <h2>Neler yapabilirsiniz?</h2>
+          <div class="features">
+            <div class="feat">
+              <span class="f-ic">🎬</span>
+              <h3>Afişli film ve diziler</h3>
+              <p>Türlere göre düzenli. Bir dizinin bütün sezonları tek afişte, sezon ve bölüm içeriden seçilir.</p>
+            </div>
+            <div class="feat">
+              <span class="f-ic">⏯</span>
+              <h3>Kaldığınız yerden</h3>
+              <p>Yarım kalan filmler ve diziler "İzlemeye devam et"te. Bölüm bitince sıradaki geri sayımla başlar.</p>
+            </div>
+            <div class="feat">
+              <span class="f-ic">⧉</span>
+              <h3>Mini pencere</h3>
+              <p>Yayın her zaman üstte duran küçük bir pencereye geçer; oyun oynarken ya da çalışırken köşede izleyin.</p>
+            </div>
+            <div class="feat">
+              <span class="f-ic">⊞</span>
+              <h3>Çoklu izleme</h3>
+              <p>Dört canlı kanala kadar aynı anda: yan yana, 2×2 ya da bir büyük üç küçük. Ses istediğiniz karede.</p>
+            </div>
+            <div class="feat">
+              <span class="f-ic">🔐</span>
+              <h3>Hesaba bağlı playlist'ler</h3>
+              <p>Hangi cihazda giriş yaparsanız yapın listeleriniz gelir. Adresler sunucuda şifreli saklanır.</p>
+            </div>
+            <div class="feat">
+              <span class="f-ic">🔊</span>
+              <h3>Her biçim çalar</h3>
+              <p>HLS ve MPEG-TS yayınlar; AC3, E-AC3 ve DTS sesli filmler. Gömülü altyazılar, Türkçe olan otomatik seçilir.</p>
+            </div>
+          </div>
+          <div class="gallery">
+            <figure class="shot">
+              <img src="img/series.webp" alt="Dizi sayfası: sezon sekmeleri ve bölümler" width="1440" height="900" loading="lazy" />
+              <figcaption>Dizi sayfası: sezonlar ve bölümler</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="img/multiview.webp" alt="Çoklu izleme: dört kanal aynı anda" width="1440" height="900" loading="lazy" />
+              <figcaption>Çoklu izleme: dört kanal aynı anda</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="yenilikler" class="section">
+        <div class="wrap narrow">
+          <h2>Yenilikler</h2>
+          <p class="sub">Uygulama yeni sürümü kendisi indirir; bir sonraki açılışta kurulur.</p>
+          <div id="changelog" class="changelog" aria-live="polite">
+            <p class="muted">Sürüm notları yükleniyor…</p>
+          </div>
+          <a class="more" href="https://github.com/karip1703/iptv-player-surumler/releases">Tüm sürümler ve eski indirmeler →</a>
+        </div>
+      </section>
+
+      <section id="sss" class="section alt">
+        <div class="wrap narrow">
+          <h2>Sık sorulanlar</h2>
+          <details class="faq">
+            <summary>KaripTV kanal ya da film veriyor mu?</summary>
+            <p>Hayır. KaripTV yalnızca bir oynatıcıdır; içerik barındırmaz, satmaz ve dağıtmaz. IPTV sağlayıcınızın verdiği M3U adresini ya da Xtream bilgilerini (sunucu, kullanıcı adı, şifre) girersiniz.</p>
+          </details>
+          <details class="faq">
+            <summary>Ücretli mi?</summary>
+            <p>İlk 7 gün ücretsizdir. Sonrasında aylık abonelikle devam edilir; fiyat ve ödeme bilgileri uygulamada <b>Hesabım</b> bölümünde yazar.</p>
+          </details>
+          <details class="faq">
+            <summary>Hesabımı başka bir bilgisayarda kullanabilir miyim?</summary>
+            <p>Evet. Aynı e-posta ve şifreyle giriş yaptığınızda playlist'leriniz de gelir. Bir hesabın kaç cihazda kullanılabileceği abonelikle belirlenir.</p>
+          </details>
+          <details class="faq">
+            <summary>Güncellemeleri nasıl alırım?</summary>
+            <p>Kendiliğinden. Uygulama yeni sürümü arka planda indirir ve bir sonraki açılışta kurar. Bu sayfadaki dosyalar da her zaman en son sürümdür.</p>
+          </details>
+          <details class="faq">
+            <summary>Kurulum mu, taşınabilir mi?</summary>
+            <p>Kurulum dosyası önerilir: masaüstü kısayolu oluşturur ve güncellemeleri kendisi yapar. Taşınabilir sürüm kurulum yapmadan, çıkardığınız klasörden çalışır.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div>
+          <a class="brand" href="./"><img src="img/logo.png" alt="" width="24" height="24" /><span>Karip<b>TV</b></span></a>
+          <p class="muted small">
+            KaripTV bir medya oynatıcısıdır; içerik barındırmaz, satmaz ve dağıtmaz. Yalnızca izinli olduğunuz yayın listelerini
+            kullanın.
+          </p>
+        </div>
+        <div class="foot-links">
+          <a href="#indir">İndir</a>
+          <a href="https://github.com/karip1703/iptv-player-surumler/releases">Tüm sürümler</a>
+          <a href="baglan/">Televizyona bağlan</a>
+        </div>
+      </div>
+    </footer>
+    <script src="app.js"></script>
   </body>
 </html>
