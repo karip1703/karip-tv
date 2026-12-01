@@ -45,9 +45,12 @@
 
   function fillDownloads(rel) {
     var version = rel.tag_name.replace(/^v/, '')
+    var find = function (re) { return rel.assets.filter(function (a) { return re.test(a.name) })[0] }
     var assets = {
-      setup: rel.assets.filter(function (a) { return /Setup-.*\.exe$/i.test(a.name) })[0],
-      portable: rel.assets.filter(function (a) { return /Portable\.zip$/i.test(a.name) })[0]
+      setup: find(/Setup-.*\.exe$/i),
+      portable: find(/Portable\.zip$/i),
+      'mac-arm64': find(/-mac-arm64\.dmg$/i),
+      'mac-x64': find(/-mac-x64\.dmg$/i)
     }
     Object.keys(assets).forEach(function (k) {
       var a = assets[k]
@@ -62,6 +65,26 @@
         s.textContent = 'Sürüm ' + version + ' · ' + mb(a.size) + ' · Windows 10 / 11'
       })
     })
+    // macOS: bu sürümde Mac dosyası varsa kart etkinleşir
+    var mac = assets['mac-arm64'] || assets['mac-x64']
+    if (mac) {
+      document.querySelectorAll('[data-mac-pill]').forEach(function (p) { p.textContent = 'Yayında'; p.className = 'pill ok' })
+      document.querySelectorAll('[data-mac-version]').forEach(function (s) { s.textContent = 'sürüm ' + version })
+      ;['mac-arm64', 'mac-x64'].forEach(function (k) {
+        if (assets[k]) document.querySelectorAll('[data-dl="' + k + '"]').forEach(function (l) { l.removeAttribute('aria-disabled') })
+      })
+    }
+    // Mac'ten girene üst düğme: macOS (çip türü tarayıcıdan güvenilir anlaşılmaz; seçim karttan)
+    if (mac && /Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent)) {
+      document.querySelectorAll('[data-hero]').forEach(function (b) {
+        b.href = '#mac'
+        var l = b.querySelector('[data-hero-label]')
+        if (l) l.textContent = 'macOS için indir'
+        var m = b.querySelector('[data-dl-meta]')
+        if (m) m.textContent = 'Sürüm ' + version + ' · Apple Silicon ve Intel'
+        b.removeAttribute('data-dl')
+      })
+    }
     document.querySelectorAll('[data-version]').forEach(function (s) {
       s.textContent = 'sürüm ' + version
     })
