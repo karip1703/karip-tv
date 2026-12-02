@@ -963,3 +963,14 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.credit a {
+  color: var(--muted);
+  text-decoration: underline;
+}
