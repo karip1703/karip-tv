@@ -767,3 +767,32 @@ h2 {
     display: none;
   }
 }
+
+/* Menüde hesap bağlantısı */
+.nav-acct {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-left: 6px;
+}
+.nav-acct:hover {
+  color: var(--a1);
+}
+.links + .nav-acct {
+  margin-left: 0;
+}
+.acct-cta {
+  margin-top: 14px !important;
+}
+.acct-cta a {
+  color: var(--a1);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .nav-acct {
+    margin-left: auto;
+  }
+  .nav .btn-sm {
+    margin-left: 0;
+  }
+}

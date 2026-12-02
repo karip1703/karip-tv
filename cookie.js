@@ -1,5 +1,15 @@
 // Çerez bildirimi: site çerez ve izleme kullanmaz; bildirim bunu söyler. "Tamam"a basılınca bir daha gösterilmez.
 ;(function () {
+  // Hesap oturumu varsa menüde "Hesabım"
+  try {
+    var raw = localStorage.getItem('karip-web')
+    if (raw && JSON.parse(raw).access_token) {
+      document.querySelectorAll('[data-acct]').forEach(function (a) { a.textContent = 'Hesabım' })
+      document.querySelectorAll('[data-acct-cta]').forEach(function (p) { p.hidden = true })
+    }
+  } catch (e) {}
+})()
+;(function () {
   var KEY = 'karip-cookie-ok'
   try {
     if (localStorage.getItem(KEY)) return
