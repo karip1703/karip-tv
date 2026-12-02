@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>KaripTV · IPTV listeleriniz için sade ve hızlı oynatıcı</title>
-    <meta name="description" content="KaripTV: canlı TV, filmler ve diziler tek yerde. Kaldığınız yerden devam, mini pencere, çoklu izleme, hesaba bağlı playlist'ler. Windows için ücretsiz deneyin." />
+    <meta name="description" content="KaripTV: canlı TV, filmler ve diziler tek yerde. Kaldığınız yerden devam, mini pencere, çoklu izleme, hesaba bağlı playlist'ler. Windows ve macOS için 7 gün ücretsiz deneyin." />
+    <link rel="canonical" href="https://karip1703.github.io/karip-tv/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="KaripTV · IPTV oynatıcı" />
     <meta property="og:description" content="Canlı TV, filmler ve diziler tek yerde. Windows için indirin, 7 gün ücretsiz deneyin." />
@@ -13,6 +14,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="img/favicon.png" />
     <link rel="stylesheet" href="style.css" />
+    <!-- Arama motorları için uygulama bilgisi; sürüm ve fiyatı app.js güncel değerle yeniler -->
+    <script type="application/ld+json" id="ld-app">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "KaripTV",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS 11+",
+        "description": "IPTV listeleri için oynatıcı: canlı TV, filmler ve diziler, kaldığınız yerden devam, mini pencere, çoklu izleme.",
+        "url": "https://karip1703.github.io/karip-tv/",
+        "image": "https://karip1703.github.io/karip-tv/img/og.jpg",
+        "downloadUrl": "https://karip1703.github.io/karip-tv/#indir",
+        "softwareVersion": "0.15.0",
+        "inLanguage": "tr",
+        "offers": { "@type": "Offer", "price": "100", "priceCurrency": "TRY", "description": "Aylık abonelik, 7 gün ücretsiz deneme" }
+      }
+    </script>
   </head>
   <body>
     <header class="nav">
@@ -20,6 +38,7 @@
         <a class="brand" href="./"><img src="img/logo.png" alt="" width="32" height="32" /><span>Karip<b>TV</b></span></a>
         <nav class="links">
           <a href="#ozellikler">Özellikler</a>
+          <a href="#fiyat">Fiyat</a>
           <a href="#yenilikler">Yenilikler</a>
           <a href="#sss">SSS</a>
         </nav>
@@ -46,7 +65,16 @@
               <a class="btn btn-ghost" href="#indir">Diğer seçenekler</a>
             </div>
             <p class="fine acct-cta" data-acct-cta>Hesabınız yok mu? <a href="hesap/#kayit">Ücretsiz hesap oluşturun</a> · uygulamaya da aynı hesapla girersiniz.</p>
-            <p class="fine">Windows ve macOS (beta) · 7 gün ücretsiz deneme · Kendi IPTV aboneliğinizle çalışır</p>
+            <p class="fine">
+              Windows ve macOS (beta) · <span data-trial>7 gün</span> ücretsiz deneme, sonra <b data-price>aylık 100 TL</b> ·
+              <a href="#fiyat">Fiyat ayrıntıları</a>
+            </p>
+            <ul class="trust" aria-label="Öne çıkanlar">
+              <li>Reklamsız</li>
+              <li>Kart bilgisi istenmez</li>
+              <li>Playlist adresleri şifreli saklanır</li>
+              <li>Kendi IPTV aboneliğinizle çalışır</li>
+            </ul>
           </div>
           <figure class="shot hero-shot">
             <div class="chrome"><i></i><i></i><i></i></div>
@@ -79,6 +107,11 @@
                   <span class="size" data-dl-size="portable">.zip</span>
                 </a>
               </div>
+              <details class="note sums" data-sums="setup portable" hidden>
+                <summary>Dosyayı doğrula (SHA-256)</summary>
+                <dl data-sum-list></dl>
+                <p class="muted small">PowerShell'de: <code>Get-FileHash .\dosya-adı</code>. Çıkan değer yukarıdakiyle aynıysa dosya bozulmamış ve değiştirilmemiştir.</p>
+              </details>
               <details class="note">
                 <summary>"Windows bilgisayarınızı korudu" uyarısı çıkarsa</summary>
                 <p>
@@ -112,6 +145,11 @@
                 <b>Hesabım</b> bölümünden ya da bize ulaşarak bildirin.
               </p>
               <p class="muted small mac-which">Hangisi? Sol üstteki Apple menüsü → <b>Bu Mac Hakkında</b>: "Çip: Apple M…" yazıyorsa Apple Silicon, "İşlemci: Intel" yazıyorsa Intel.</p>
+              <details class="note sums" data-sums="mac-arm64 mac-x64" hidden>
+                <summary>Dosyayı doğrula (SHA-256)</summary>
+                <dl data-sum-list></dl>
+                <p class="muted small">Terminal'de: <code>shasum -a 256 ~/Downloads/dosya-adı</code>. Çıkan değer yukarıdakiyle aynıysa dosya bozulmamış ve değiştirilmemiştir.</p>
+              </details>
               <details class="note">
                 <summary>İlk açılışta "doğrulanamadı" uyarısı çıkarsa</summary>
                 <ol class="steps">
@@ -138,6 +176,17 @@
                 Aynı hesap, aynı playlist'ler. Telefonla QR okutarak giriş, kumandayla çoklu ekran. Yayınlandığında bu sayfadan
                 indirebileceksiniz.
               </p>
+              <form class="notify" data-notify novalidate>
+                <label for="notify-email">Çıkınca haber verelim</label>
+                <div class="notify-row">
+                  <input id="notify-email" type="email" name="email" placeholder="E-posta adresiniz" autocomplete="email" maxlength="254" required />
+                  <button class="btn btn-sm" type="submit">Haber ver</button>
+                </div>
+                <p class="muted small" data-notify-msg>
+                  Yalnızca Android TV sürümü çıktığında bir kez e-posta göndeririz, sonra adresinizi listeden sileriz.
+                  <a href="cerez.html#haber">Ayrıntılar</a>
+                </p>
+              </form>
             </article>
           </div>
         </div>
@@ -151,6 +200,11 @@
               <span class="f-ic">🎬</span>
               <h3>Afişli film ve diziler</h3>
               <p>Türlere göre düzenli. Bir dizinin bütün sezonları tek afişte, sezon ve bölüm içeriden seçilir.</p>
+            </div>
+            <div class="feat">
+              <span class="f-ic">📖</span>
+              <h3>Film tanıtım sayfası</h3>
+              <p>Afişe tıklayınca önce konu, tür, yıl, süre, puan, yönetmen ve oyuncular gelir. Beğenirseniz oradan başlatırsınız.</p>
             </div>
             <div class="feat">
               <span class="f-ic">⏯</span>
@@ -177,8 +231,17 @@
               <h3>Her biçim çalar</h3>
               <p>HLS ve MPEG-TS yayınlar; AC3, E-AC3 ve DTS sesli filmler. Gömülü altyazılar, Türkçe olan otomatik seçilir.</p>
             </div>
+            <div class="feat">
+              <span class="f-ic">👥</span>
+              <h3>Birlikte izle <span class="feat-tag">Davetli hesaplarda</span></h3>
+              <p>Bir kişi oturum açıp 6 haneli kodu söyler, diğeri kodla katılır; ikiniz aynı anı aynı anda izlersiniz. Şimdilik seçili hesaplarda açık.</p>
+            </div>
           </div>
           <div class="gallery">
+            <figure class="shot">
+              <img src="img/detail.webp" alt="Film tanıtım sayfası: afiş, konu, puan, yönetmen ve oyuncular" width="1440" height="900" loading="lazy" />
+              <figcaption>Film tanıtım sayfası: izlemeden önce konu ve oyuncular</figcaption>
+            </figure>
             <figure class="shot">
               <img src="img/series.webp" alt="Dizi sayfası: sezon sekmeleri ve bölümler" width="1440" height="900" loading="lazy" />
               <figcaption>Dizi sayfası: sezonlar ve bölümler</figcaption>
@@ -191,7 +254,33 @@
         </div>
       </section>
 
-      <section id="yenilikler" class="section">
+      <section id="fiyat" class="section">
+        <div class="wrap narrow">
+          <h2>Fiyat</h2>
+          <div class="price-card card">
+            <div class="price-steps">
+              <div class="price-step">
+                <span class="price-big"><span data-trial>7 gün</span></span>
+                <span class="muted">ücretsiz deneme</span>
+              </div>
+              <span class="price-arrow" aria-hidden="true">→</span>
+              <div class="price-step">
+                <span class="price-big" data-price>Aylık 100 TL</span>
+                <span class="muted">deneme bitince</span>
+              </div>
+            </div>
+            <ul class="price-list">
+              <li>Deneme, uygulamaya ilk giriş yaptığınızda başlar. Kart bilgisi istenmez.</li>
+              <li>Otomatik ödeme yok: süre bitince uygulama haber verir, devam etmek isterseniz ödeme yaparsınız.</li>
+              <li data-devices>Bir hesapla bilgisayarda ve televizyonda kullanılır; cihaz sayısı abonelikle belirlenir.</li>
+              <li>Kanal ve film içeriği fiyata dahil değildir; KaripTV kendi IPTV aboneliğinizle çalışan bir oynatıcıdır.</li>
+            </ul>
+            <a class="btn" href="hesap/#kayit">Ücretsiz hesap oluştur</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="yenilikler" class="section alt">
         <div class="wrap narrow">
           <h2>Yenilikler</h2>
           <p class="sub">Uygulama yeni sürümü kendisi indirir; bir sonraki açılışta kurulur.</p>
@@ -202,7 +291,7 @@
         </div>
       </section>
 
-      <section id="sss" class="section alt">
+      <section id="sss" class="section">
         <div class="wrap narrow">
           <h2>Sık sorulanlar</h2>
           <details class="faq">
@@ -211,7 +300,7 @@
           </details>
           <details class="faq">
             <summary>Ücretli mi?</summary>
-            <p>İlk 7 gün ücretsizdir. Sonrasında aylık abonelikle devam edilir; fiyat ve ödeme bilgileri uygulamada <b>Hesabım</b> bölümünde yazar.</p>
+            <p>İlk <span data-trial>7 gün</span> ücretsizdir, sonrasında <b data-price>aylık 100 TL</b>. Otomatik ödeme alınmaz; ödeme bilgileri giriş yaptıktan sonra <a href="hesap/">Hesabım</a> sayfasında ve uygulamada yazar. Ayrıntılar <a href="#fiyat">Fiyat</a> bölümünde.</p>
           </details>
           <details class="faq">
             <summary>Hesabımı başka bir bilgisayarda kullanabilir miyim?</summary>
