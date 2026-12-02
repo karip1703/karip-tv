@@ -212,6 +212,22 @@
 
   rpc('public_site_info').then(fillPrice).catch(function () {})
 
+  // Telefonda: indirme bağlantısını kendine gönder (paylaşım menüsü; yoksa panoya kopyala)
+  document.querySelectorAll('[data-share]').forEach(function (btn) {
+    var url = 'https://karip1703.github.io/karip-tv/#indir'
+    btn.addEventListener('click', function () {
+      var done = function (t) {
+        btn.textContent = t
+        setTimeout(function () { btn.textContent = 'İndirme bağlantısını kendime gönder' }, 3000)
+      }
+      if (navigator.share) {
+        navigator.share({ title: 'KaripTV indir', text: 'KaripTV: bilgisayarda indirilecek', url: url }).catch(function () {})
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { done('✓ Bağlantı kopyalandı') }, function () { done(url) })
+      } else done(url)
+    })
+  })
+
   // Android TV: çıkınca haber ver
   document.querySelectorAll('[data-notify]').forEach(function (form) {
     var msg = form.querySelector('[data-notify-msg]')

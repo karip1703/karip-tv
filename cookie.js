@@ -6,6 +6,9 @@
     if (raw && JSON.parse(raw).access_token) {
       document.querySelectorAll('[data-acct]').forEach(function (a) { a.textContent = 'Hesabım' })
       document.querySelectorAll('[data-acct-cta]').forEach(function (p) { p.hidden = true })
+      document.querySelectorAll('[data-acct-primary-label]').forEach(function (l) { l.textContent = 'Hesabım' })
+      document.querySelectorAll('[data-acct-primary-sub]').forEach(function (l) { l.textContent = 'Abonelik, cihazlar ve ödeme' })
+      document.querySelectorAll('[data-acct-primary]').forEach(function (a) { a.href = 'hesap/' })
     }
   } catch (e) {}
 })()

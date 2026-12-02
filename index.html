@@ -14,6 +14,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="img/favicon.png" />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // Telefon ve tablette (uygulama bilgisayarda çalışır) ana düğme hesap oluşturma olur; boyamadan önce karar verilir
+      ;(function () {
+        var ua = navigator.userAgent
+        var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 // iPadOS kendini Mac gösterir
+        if ((/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || touchMac) && !/Android TV|AFT|BRAVIA|SmartTV/i.test(ua))
+          document.documentElement.classList.add("is-mobile")
+      })()
+    </script>
     <!-- Arama motorları için uygulama bilgisi; sürüm ve fiyatı app.js güncel değerle yeniler -->
     <script type="application/ld+json" id="ld-app">
       {
@@ -57,6 +66,16 @@
               Canlı TV, filmler ve diziler tek yerde, afişleriyle. Kaldığınız yerden devam edin, oyun oynarken köşede izleyin,
               dört kanalı aynı anda açın.
             </p>
+            <div class="mobile-cta">
+              <a class="btn btn-lg" href="hesap/#kayit" data-acct-primary>
+                <span><span data-acct-primary-label>Ücretsiz hesap oluştur</span><small data-acct-primary-sub>7 gün ücretsiz · kart bilgisi istenmez</small></span>
+              </a>
+              <p class="m-note">
+                KaripTV bilgisayarda çalışır (Windows ve macOS). Hesabınızı şimdi açın, uygulamayı bilgisayarınızdan indirin.
+              </p>
+              <button class="btn btn-ghost" type="button" data-share>İndirme bağlantısını kendime gönder</button>
+              <p class="m-note m-tv">📺 Android TV sürümü yakında. <a href="#tv">Çıkınca haber alın</a></p>
+            </div>
             <div class="cta">
               <a class="btn btn-lg" data-dl="setup" data-hero href="https://github.com/karip1703/iptv-player-surumler/releases/latest">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z" /></svg>
@@ -162,7 +181,7 @@
               </details>
             </article>
 
-            <article class="card platform soon">
+            <article class="card platform soon" id="tv">
               <div class="p-head">
                 <svg class="p-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v1H7v-1h3v-2H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v9h16V7z" /></svg>
                 <div>
